@@ -1,6 +1,25 @@
 {
   "en": [
     {
+      "slug": "croatian-skipper-licence",
+      "lang": "en",
+      "title": "Learning for the Croatian Skipper B Exam by Building a Study Site",
+      "description": "How preparing for the Croatian Skipper B exam became a free study site in three languages, with interactive charts and tests for selected domain facts.",
+      "date": "2026-12-04",
+      "displayDate": "4 December 2026",
+      "tags": [
+        "typescript",
+        "react",
+        "i18n",
+        "testing"
+      ],
+      "readingMinutes": 10,
+      "url": "/writing/croatian-skipper-licence/",
+      "coverImage": "/images/writing/croatian-skipper-licence-cover.png",
+      "repoUrl": "https://github.com/srnux/skipper-b",
+      "siteUrl": "https://skipper.luka-engels.de/"
+    },
+    {
       "slug": "listing-creation-agent",
       "lang": "en",
       "title": "From Broker Notes to Property Listings with Amazon Bedrock",
@@ -95,6 +114,25 @@
     }
   ],
   "de": [
+    {
+      "slug": "croatian-skipper-licence",
+      "lang": "de",
+      "title": "Mit einer eigenen Lernseite zur kroatischen Bootsführerprüfung B",
+      "description": "Wie aus der Vorbereitung auf die kroatische Bootsführerprüfung B eine kostenlose Lernseite in drei Sprachen wurde, mit interaktiven Karten und Tests für ausgewählte Fachinhalte.",
+      "date": "2026-12-04",
+      "displayDate": "4. Dezember 2026",
+      "tags": [
+        "typescript",
+        "react",
+        "i18n",
+        "testing"
+      ],
+      "readingMinutes": 9,
+      "url": "/de/writing/croatian-skipper-licence/",
+      "coverImage": "/images/writing/croatian-skipper-licence-cover.png",
+      "repoUrl": "https://github.com/srnux/skipper-b",
+      "siteUrl": "https://skipper.luka-engels.de/de/"
+    },
     {
       "slug": "listing-creation-agent",
       "lang": "de",

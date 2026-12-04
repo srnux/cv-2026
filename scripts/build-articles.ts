@@ -72,6 +72,8 @@ type Frontmatter = {
   devtoUrl?: string;
   /** Source repository the article is about, linked from the home page listing. */
   repoUrl?: string;
+  /** Live site or app the article is about, linked as a third button on the index page. */
+  siteUrl?: string;
   /** dev.to series name; dev.to links every post that carries the same one. */
   series?: string;
 };
@@ -114,6 +116,7 @@ type ArticleMeta = {
   coverImage?: string;
   devtoUrl?: string;
   repoUrl?: string;
+  siteUrl?: string;
 };
 
 /** Page chrome per page language: everything around the article body. */
@@ -136,6 +139,7 @@ const CHROME: Record<Lang, {
   indexDescription: string;
   read: string;
   repo: string;
+  site: string;
   /** Appended to the date line of an index card whose article exists only in English. */
   englishOnlyMark: string;
 }> = {
@@ -157,6 +161,7 @@ const CHROME: Record<Lang, {
     indexDescription: `Articles by ${AUTHOR} on agentic AI, LLM platforms and cloud architecture.`,
     read: 'Read the article',
     repo: 'GitHub Repo',
+    site: 'Live Site',
     englishOnlyMark: '',
   },
   de: {
@@ -177,6 +182,7 @@ const CHROME: Record<Lang, {
     indexDescription: `Artikel von ${AUTHOR} über agentische KI, LLM-Plattformen und Cloud-Architektur.`,
     read: 'Artikel lesen',
     repo: 'GitHub-Repo',
+    site: 'Live-Website',
     englishOnlyMark: 'Artikel auf Englisch',
   },
 };
@@ -519,6 +525,9 @@ function indexPage(lang: Lang, articles: ArticleMeta[]): string {
       const repo = a.repoUrl
         ? ` <a class="button secondary" href="${escapeHtml(a.repoUrl)}" target="_blank" rel="noopener noreferrer">${t.repo}</a>`
         : '';
+      const site = a.siteUrl
+        ? ` <a class="button secondary" href="${escapeHtml(a.siteUrl)}" target="_blank" rel="noopener noreferrer">${t.site}</a>`
+        : '';
       return [
         '    <li>',
         `      <a class="card-link" href="${a.url}">`,
@@ -527,7 +536,7 @@ function indexPage(lang: Lang, articles: ArticleMeta[]): string {
         `        <p class="lede"${foreign}>${escapeHtml(a.description)}</p>`,
         '      </a>',
         `      <ul class="tags">${a.tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>`,
-        `      <p class="actions"><a class="button" href="${a.url}">${t.read}</a>${repo}</p>`,
+        `      <p class="actions"><a class="button" href="${a.url}">${t.read}</a>${repo}${site}</p>`,
         '    </li>',
       ].join('\n');
     })
@@ -630,6 +639,7 @@ function metaFor(slug: string, source: Source, bodyLang: Lang, pageLang: Lang): 
     coverImage: fm.coverImage,
     devtoUrl: fm.devtoUrl,
     repoUrl: fm.repoUrl,
+    siteUrl: fm.siteUrl,
   };
 
   // A cover declared but not present would ship a broken hero image and, worse,
@@ -701,7 +711,7 @@ for (const slug of englishSlugs) {
 
   if (translated) {
     const de = readSource(`${slug}.de.md`, ['title', 'description']);
-    // Date, cover, tags and repo are facts about the article, not wording, so a
+    // Date, cover, tags, repo and live site are facts about the article, not wording, so a
     // translation may leave them out and inherit them from the English file.
     // The dev.to link is not inherited: the cross-post is the English text.
     deSource = {
@@ -712,6 +722,7 @@ for (const slug of englishSlugs) {
         tags: de.fm.tags ?? en.fm.tags,
         coverImage: de.fm.coverImage ?? en.fm.coverImage,
         repoUrl: de.fm.repoUrl ?? en.fm.repoUrl,
+        siteUrl: de.fm.siteUrl ?? en.fm.siteUrl,
       },
     };
     deMeta = metaFor(slug, deSource, 'de', 'de');
