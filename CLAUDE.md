@@ -75,7 +75,7 @@ Editorial rules that apply to everything with his name on it:
 
 ## Articles
 
-Articles are Markdown in `content/articles/<slug>.md` with YAML frontmatter: `title`, `description`, `date`, `tags`, plus the optional `coverImage` (a path under `public/`), `devtoPublished`, `devtoUrl`, `repoUrl` (linked as a second button on the index page) and `series` (dev.to only: posts with the same series name are linked there). `pnpm articles` turns each one into:
+Articles are Markdown in `content/articles/<slug>.md` with YAML frontmatter: `title`, `description`, `date`, `tags`, plus the optional `coverImage` (a path under `public/`), `devtoPublished`, `devtoUrl`, `repoUrl` (linked as a second button on the index page), `siteUrl` (a live site or app the article is about, linked as a third button) and `series` (dev.to only: posts with the same series name are linked there). `pnpm articles` turns each one into:
 
 - `public/writing/<slug>/index.html`, the canonical page, served at `https://luka-engels.de/writing/<slug>/`
 - `public/de/writing/<slug>/index.html`, always, so a visitor redirected to `/de` + path never lands on a 404 (see below)
@@ -84,7 +84,7 @@ Articles are Markdown in `content/articles/<slug>.md` with YAML frontmatter: `ti
 - `public/writing/index.html` and `public/de/writing/index.html`, the index page: every article as a full card (cover, tags, buttons), newest first. The header, the footer and every article page link here as "Articles"; `writingPath(lang)` in `src/i18n/paths.ts` is the one place that URL is built
 - `public/sitemap.xml`, the whole sitemap, with hreflang alternates for every translated pair
 
-**German translations are optional.** `content/articles/<slug>.de.md` is the German version: same slug, its own `title`, `description` and optionally `tags`; `date`, `coverImage` and `repoUrl` fall back to the English file, `devtoUrl` does not. With a translation, both pages declare each other as hreflang alternates. Without one, the German route shows the English body in German chrome with a note, its canonical points at the English page, and the sitemap leaves it out. A `.de.md` without an English sibling fails the build.
+**German translations are optional.** `content/articles/<slug>.de.md` is the German version: same slug, its own `title`, `description` and optionally `tags`; `date`, `coverImage`, `repoUrl` and `siteUrl` fall back to the English file, `devtoUrl` does not. With a translation, both pages declare each other as hreflang alternates. Without one, the German route shows the English body in German chrome with a note, its canonical points at the English page, and the sitemap leaves it out. A `.de.md` without an English sibling fails the build.
 
 **Adding an article is: drop a `.md` file in `content/articles/` (and optionally its `.de.md`), run `pnpm articles`, add the URL to `public/llms.txt`.** Everything under `public/writing/`, `public/de/writing/`, `content/devto/`, `src/content/articles.json` and `public/sitemap.xml` is generated; do not hand-edit it. A new static page outside the generator goes into the sitemap list at the end of `scripts/build-articles.ts`.
 
@@ -92,7 +92,7 @@ Articles are Markdown in `content/articles/<slug>.md` with YAML frontmatter: `ti
 
 **`coverImage` is validated.** A declared cover that is not on disk fails the build rather than shipping a broken hero image and a broken `og:image` that every share preview would silently fall back from. When set, the page gets the image as a hero, an absolute `og:image` and `twitter:image`, `summary_large_image` instead of `summary`, and an `image` entry in the JSON-LD; the listing card shows it too, and the dev.to copy gets the absolute URL.
 
-**`Writing.tsx` declares its own `Article` type rather than inferring it from the JSON.** TypeScript would otherwise type the optional fields against whatever the current articles happen to set, so `coverImage`, `repoUrl` or `devtoUrl` would stop compiling the moment no article used one. Keep that type in step with `ArticleMeta` in the generator.
+**`Writing.tsx` declares its own `Article` type rather than inferring it from the JSON.** TypeScript would otherwise type the optional fields against whatever the current articles happen to set, so `coverImage`, `repoUrl`, `siteUrl` or `devtoUrl` would stop compiling the moment no article used one. Keep that type in step with `ArticleMeta` in the generator.
 
 **The home page shows a compact list, the index page the cards.** The home page is the CV, so `Writing.tsx` lists every article, all visible, as date, title and summary only; covers, tags and buttons are for the index page. `id="writing"` stays on the section so old `/#writing` links still land.
 
