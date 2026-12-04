@@ -1,21 +1,22 @@
 {
   "en": [
     {
-      "slug": "cloud-design-patterns",
+      "slug": "listing-creation-agent",
       "lang": "en",
-      "title": "20 cloud design patterns, grouped by the problem they solve",
-      "description": "Twenty cloud design patterns sorted into six groups by the problem they solve, with when to use each one, where it shows up in real cloud services, and how they combine.",
-      "date": "2026-11-16",
-      "displayDate": "16 November 2026",
+      "title": "From Broker Notes to Property Listings with Amazon Bedrock",
+      "description": "A TypeScript agent that turns viewing photos, a floor plan and rough broker notes into a German and English exposé and OpenImmo XML. Conflicts and gaps become questions to the broker, and code checks every number.",
+      "date": "2026-11-19",
+      "displayDate": "19 November 2026",
       "tags": [
-        "architecture",
-        "cloud",
+        "ai",
+        "typescript",
         "aws",
-        "microservices"
+        "agents"
       ],
-      "readingMinutes": 13,
-      "url": "/writing/cloud-design-patterns/",
-      "coverImage": "/images/writing/cloud-design-patterns-cover.jpg"
+      "readingMinutes": 14,
+      "url": "/writing/listing-creation-agent/",
+      "coverImage": "/images/writing/listing-creation-agent-cover.jpg",
+      "repoUrl": "https://github.com/srnux/listing-creation-agent"
     },
     {
       "slug": "saga-pattern",
@@ -30,9 +31,26 @@
         "microservices",
         "serverless"
       ],
-      "readingMinutes": 9,
+      "readingMinutes": 10,
       "url": "/writing/saga-pattern/",
       "coverImage": "/images/writing/saga-pattern-cover.jpg"
+    },
+    {
+      "slug": "cloud-design-patterns",
+      "lang": "en",
+      "title": "20 cloud design patterns, grouped by the problem they solve",
+      "description": "Twenty cloud design patterns sorted into six groups by the problem they solve, with when to use each one, where it shows up in real cloud services, and how they combine.",
+      "date": "2026-11-10",
+      "displayDate": "10 November 2026",
+      "tags": [
+        "architecture",
+        "cloud",
+        "aws",
+        "microservices"
+      ],
+      "readingMinutes": 13,
+      "url": "/writing/cloud-design-patterns/",
+      "coverImage": "/images/writing/cloud-design-patterns-cover.jpg"
     },
     {
       "slug": "proptech-inquiry-agent",
@@ -47,7 +65,7 @@
         "mcp",
         "rag"
       ],
-      "readingMinutes": 22,
+      "readingMinutes": 19,
       "url": "/writing/proptech-inquiry-agent/",
       "coverImage": "/images/writing/proptech-inquiry-agent-cover.jpg",
       "devtoUrl": "https://dev.to/srnux/a-property-inquiry-agent-with-react-mcp-and-hybrid-rag-34cb",
@@ -78,21 +96,22 @@
   ],
   "de": [
     {
-      "slug": "cloud-design-patterns",
+      "slug": "listing-creation-agent",
       "lang": "de",
-      "title": "20 Cloud Design Patterns, gruppiert nach dem Problem, das sie lösen",
-      "description": "Zwanzig Cloud Design Patterns in sechs Gruppen, sortiert nach dem Problem, das sie lösen: wann jedes hilft, wo es in echten Cloud-Diensten vorkommt und wie die Patterns zusammenspielen.",
-      "date": "2026-11-16",
-      "displayDate": "16. November 2026",
+      "title": "Von Maklernotizen zum Immobilienexposé mit Amazon Bedrock",
+      "description": "Ein TypeScript-Agent, der aus Besichtigungsfotos, einem Grundriss und knappen Maklernotizen ein deutsches und ein englisches Exposé und eine OpenImmo-XML-Datei macht. Widersprüche und Lücken werden zu Fragen an den Makler, und Code prüft jede Zahl.",
+      "date": "2026-11-19",
+      "displayDate": "19. November 2026",
       "tags": [
-        "architektur",
-        "cloud",
+        "ki",
+        "typescript",
         "aws",
-        "microservices"
+        "agents"
       ],
-      "readingMinutes": 13,
-      "url": "/de/writing/cloud-design-patterns/",
-      "coverImage": "/images/writing/cloud-design-patterns-cover.jpg"
+      "readingMinutes": 14,
+      "url": "/de/writing/listing-creation-agent/",
+      "coverImage": "/images/writing/listing-creation-agent-cover.jpg",
+      "repoUrl": "https://github.com/srnux/listing-creation-agent"
     },
     {
       "slug": "saga-pattern",
@@ -107,49 +126,64 @@
         "microservices",
         "serverless"
       ],
-      "readingMinutes": 9,
+      "readingMinutes": 10,
       "url": "/de/writing/saga-pattern/",
       "coverImage": "/images/writing/saga-pattern-cover.jpg"
     },
     {
+      "slug": "cloud-design-patterns",
+      "lang": "de",
+      "title": "20 Cloud Design Patterns, gruppiert nach dem Problem, das sie lösen",
+      "description": "Zwanzig Cloud Design Patterns in sechs Gruppen, sortiert nach dem Problem, das sie lösen: wann jedes hilft, wo es in echten Cloud-Diensten vorkommt und wie die Patterns zusammenspielen.",
+      "date": "2026-11-10",
+      "displayDate": "10. November 2026",
+      "tags": [
+        "architektur",
+        "cloud",
+        "aws",
+        "microservices"
+      ],
+      "readingMinutes": 13,
+      "url": "/de/writing/cloud-design-patterns/",
+      "coverImage": "/images/writing/cloud-design-patterns-cover.jpg"
+    },
+    {
       "slug": "proptech-inquiry-agent",
-      "lang": "en",
-      "title": "A Property Inquiry Agent with React, MCP, and Hybrid RAG",
-      "description": "A TypeScript agent for property inquiries: answers backed by records, checked before delivery, with human follow-up when needed. Built with React, MCP, and hybrid RAG.",
+      "lang": "de",
+      "title": "Ein Agent für Immobilienanfragen mit React, MCP und Hybrid-RAG",
+      "description": "Ein TypeScript-Agent für Immobilienanfragen: Antworten, die auf den Objektdaten beruhen und vor der Auslieferung geprüft werden, mit Übergabe an einen Menschen, wo es nötig ist. Gebaut mit React, MCP und Hybrid-RAG.",
       "date": "2026-09-29",
       "displayDate": "29. September 2026",
       "tags": [
-        "ai",
+        "ki",
         "typescript",
         "mcp",
         "rag"
       ],
-      "readingMinutes": 22,
+      "readingMinutes": 20,
       "url": "/de/writing/proptech-inquiry-agent/",
       "coverImage": "/images/writing/proptech-inquiry-agent-cover.jpg",
-      "devtoUrl": "https://dev.to/srnux/a-property-inquiry-agent-with-react-mcp-and-hybrid-rag-34cb",
       "repoUrl": "https://github.com/srnux/proptech-inquiry-agent"
     },
     {
       "slug": "gates-not-prompts",
-      "lang": "en",
-      "title": "Catching AI Workflow Failures with Executable Playbooks",
-      "description": "A file-based delivery procedure for Claude Code and Codex that turns workflow preconditions into executable checks, with explicit limits.",
+      "lang": "de",
+      "title": "Fehler in KI-Workflows mit ausführbaren Playbooks abfangen",
+      "description": "Ein dateibasierter Ablauf für die Auslieferung mit Claude Code und Codex, der Vorbedingungen im Workflow in ausführbare Prüfungen übersetzt, mit klar benannten Grenzen.",
       "date": "2026-09-25",
       "displayDate": "25. September 2026",
       "tags": [
-        "ai",
-        "productivity",
-        "architecture",
+        "ki",
+        "produktivität",
+        "architektur",
         "webdev",
         "claude-code",
         "codex",
         "playbooks"
       ],
-      "readingMinutes": 11,
+      "readingMinutes": 12,
       "url": "/de/writing/gates-not-prompts/",
       "coverImage": "/images/writing/gates-not-prompts-cover.jpg",
-      "devtoUrl": "https://dev.to/srnux/stop-asking-your-coding-agent-to-behave-gates-not-prompts-daa",
       "repoUrl": "https://github.com/srnux/sdlc-playbooks"
     }
   ]

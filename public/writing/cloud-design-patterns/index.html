@@ -19,7 +19,7 @@
 <meta property="og:title" content="20 cloud design patterns, grouped by the problem they solve">
 <meta property="og:description" content="Twenty cloud design patterns sorted into six groups by the problem they solve, with when to use each one, where it shows up in real cloud services, and how they combine.">
 <meta property="og:locale" content="en_GB">
-<meta property="article:published_time" content="2026-11-16">
+<meta property="article:published_time" content="2026-11-10">
 <meta property="article:author" content="Luka Engels">
 <meta property="og:image" content="https://luka-engels.de/images/writing/cloud-design-patterns-cover.jpg">
 <meta property="og:image:alt" content="20 cloud design patterns, grouped by the problem they solve">
@@ -40,8 +40,8 @@
   "@type": "BlogPosting",
   "headline": "20 cloud design patterns, grouped by the problem they solve",
   "description": "Twenty cloud design patterns sorted into six groups by the problem they solve, with when to use each one, where it shows up in real cloud services, and how they combine.",
-  "datePublished": "2026-11-16",
-  "dateModified": "2026-11-16",
+  "datePublished": "2026-11-10",
+  "dateModified": "2026-11-10",
   "inLanguage": "en-GB",
   "keywords": "architecture, cloud, aws, microservices",
   "wordCount": 2860,
@@ -130,13 +130,6 @@
 
   a { color: #fff; text-underline-offset: 3px; }
   a:hover { text-decoration: none; }
-
-  .back {
-    display: inline-block; margin-bottom: 3rem; font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase;
-    border: 1px solid #fff; padding: 0.4rem 1rem; text-decoration: none;
-  }
-  .back:hover { background: #fff; color: #000; }
 
   h1 {
     font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(2rem, 5vw, 2.75rem);
@@ -235,7 +228,9 @@
   }
 
   .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 3rem; }
-  .topbar .back { margin-bottom: 0; }
+  .topbar { flex-wrap: wrap; }
+  .sitenav { font-size: 0.9375rem; color: #9a9a9a; }
+  .sitenav a { color: #cfcfcf; }
   .lang { font-family: 'Space Grotesk', sans-serif; font-size: 0.8125rem; letter-spacing: 0.08em; color: #9a9a9a; }
   .lang a { text-decoration: none; color: #cfcfcf; }
   .lang a:hover { text-decoration: underline; }
@@ -249,13 +244,13 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a class="back" href="/#writing">Luka Engels</a>
+    <nav class="sitenav"><a href="/">Back to the site</a> · <a href="/writing/">More articles</a> · <a href="/#contact">Get in touch</a></nav>
     <nav class="lang" aria-label="Language"><a href="/writing/cloud-design-patterns/" hreflang="en-GB" lang="en-GB" aria-current="true">EN</a> / <a href="/de/writing/cloud-design-patterns/" hreflang="de-DE" lang="de-DE" onclick="try{localStorage.setItem('lang','de')}catch(e){}">DE</a></nav>
   </div>
 
   <article>
     <h1>20 cloud design patterns, grouped by the problem they solve</h1>
-    <p class="meta">16 November 2026 · 13 min read · Luka Engels</p>
+    <p class="meta">10 November 2026 · 13 min read · Luka Engels</p>
     <p class="lede">Twenty cloud design patterns sorted into six groups by the problem they solve, with when to use each one, where it shows up in real cloud services, and how they combine.</p>
     <ul class="tags"><li>architecture</li><li>cloud</li><li>aws</li><li>microservices</li></ul>
     <img class="cover" src="/images/writing/cloud-design-patterns-cover.jpg" alt="" width="1200" height="500" loading="eager">
@@ -309,7 +304,7 @@
 </ul>
 <h3 id="b2-competing-consumers"><a class="anchor" href="#b2-competing-consumers">B2. Competing Consumers</a></h3>
 <ul>
-<li><strong>What:</strong> Several worker instances read from the same queue, and each message is processed by exactly one of them.</li>
+<li><strong>What:</strong> Several worker instances read from the same queue, and each message goes to one of them at a time. A message whose processing fails or times out becomes visible again, so another worker may receive it.</li>
 <li><strong>When:</strong> You need to scale processing throughput horizontally.</li>
 <li><strong>Where:</strong> Lambda polling Simple Queue Service, where concurrency scales automatically. Kubernetes deployments scaled by queue depth with Kubernetes Event-driven Autoscaling.</li>
 <li><strong>Caution:</strong> Messages can arrive out of order or more than once, so handlers must be idempotent. Send failing messages to a dead-letter queue.</li>
@@ -337,7 +332,7 @@
 <li><strong>What:</strong> Separate models, and often separate stores, for writes (commands) and reads (queries). Each side can be optimised and scaled on its own.</li>
 <li><strong>When:</strong> Reads vastly outnumber writes, read shapes differ a lot from the write model, or a complex domain has rich business rules on the write side.</li>
 <li><strong>Where:</strong> Writes go to PostgreSQL and reads come from OpenSearch or a denormalised DynamoDB table. NestJS has an <code>@nestjs/cqrs</code> module.</li>
-<li><strong>Caution:</strong> The read side is eventually consistent, and there are more moving parts. Don&#39;t use it for simple create, read, update and delete applications.</li>
+<li><strong>Caution:</strong> The read side is usually eventually consistent, and there are more moving parts. Don&#39;t use it for simple create, read, update and delete applications.</li>
 <li><strong>Connections:</strong> Very often paired with Event Sourcing, where events build the read models, and with Publisher-Subscriber, which carries those events.</li>
 </ul>
 <h3 id="c3-event-sourcing"><a class="anchor" href="#c3-event-sourcing">C3. Event Sourcing</a></h3>
@@ -346,15 +341,15 @@
 <li><strong>When:</strong> You need a full audit trail, temporal queries (&quot;what did this look like last Tuesday?&quot;), or the ability to build new projections later. Typical domains are banking, insurance claims and compliance-heavy systems.</li>
 <li><strong>Where:</strong> EventStoreDB, Kafka, or DynamoDB used as an append-only log with DynamoDB Streams. Core banking is the classic domain for this.</li>
 <li><strong>Caution:</strong> Changing event schemas over time (versioning) and replay performance both need snapshots and planning.</li>
-<li><strong>Connections:</strong> It&#39;s the write side of CQRS. Its events feed Publisher-Subscriber, and it makes Compensating Transactions natural, because a compensation is just another appended event.</li>
+<li><strong>Connections:</strong> It&#39;s often the write side of CQRS. Its events feed Publisher-Subscriber, and it makes Compensating Transactions natural, because a compensation is just another appended event.</li>
 </ul>
 <h3 id="c4-sharding"><a class="anchor" href="#c4-sharding">C4. Sharding</a></h3>
 <ul>
-<li><strong>What:</strong> Splits data horizontally across several databases or partitions by a shard key, such as a tenant ID (identifier) or a region.</li>
+<li><strong>What:</strong> Splits data horizontally across several databases or partitions by a shard key, such as a tenant ID or a region.</li>
 <li><strong>When:</strong> A single database hits storage, throughput or connection limits, or you need tenant isolation or data residency.</li>
 <li><strong>Where:</strong> DynamoDB partition keys (built-in sharding), Citus for PostgreSQL, MongoDB sharded clusters, a database-per-tenant model in multi-tenant software as a service.</li>
-<li><strong>Caution:</strong> Queries and transactions across shards become hard. A bad key creates &quot;hot&quot; shards.</li>
-<li><strong>Connections:</strong> It&#39;s a Bulkhead at the data level. It&#39;s also what makes the distributed transaction patterns in group D necessary.</li>
+<li><strong>Caution:</strong> Queries and transactions across shards become hard, unless the store handles them itself, as DynamoDB transactions do within their documented limits. A bad key creates &quot;hot&quot; shards.</li>
+<li><strong>Connections:</strong> It&#39;s a Bulkhead at the data level. Once an operation spans shards or databases that share no transaction, it&#39;s also what makes the distributed transaction patterns in group D necessary.</li>
 </ul>
 <h2 id="group-d-distributed-transactions"><a class="anchor" href="#group-d-distributed-transactions">Group D: Distributed transactions</a></h2>
 <p>Staying consistent when one business action spans several services.</p>
@@ -371,7 +366,7 @@
 <ul>
 <li><strong>What:</strong> When a later step fails, it undoes earlier completed steps with explicit reversing actions, such as refunding a payment or releasing a reservation. A compensation is a new business action, not a database rollback.</li>
 <li><strong>When:</strong> Inside every Saga, and whenever an operation across services can&#39;t be rolled back atomically.</li>
-<li><strong>Where:</strong> Step Functions catch blocks that call &quot;undo&quot; Lambda functions. It&#39;s also part of agent workflows: when an AI (Artificial Intelligence) agent step fails after side effects such as a sent email or a created ticket, a compensation is the clean way out.</li>
+<li><strong>Where:</strong> Step Functions catch blocks that call &quot;undo&quot; Lambda functions. It&#39;s also part of agent workflows: when an AI agent step fails after side effects such as a sent email or a created ticket, a compensation is the clean way out.</li>
 <li><strong>Connections:</strong> It&#39;s the failure half of Saga, used once Retry is exhausted. With Event Sourcing it&#39;s simply another appended event.</li>
 </ul>
 <h2 id="group-e-gateway-and-edge"><a class="anchor" href="#group-e-gateway-and-edge">Group E: Gateway and edge</a></h2>
@@ -387,7 +382,7 @@
 <ul>
 <li><strong>What:</strong> One entry point that routes requests to the right backend service based on path, header or version.</li>
 <li><strong>When:</strong> You have many microservices and don&#39;t want clients to know every service address. It also enables canary releases and versioning.</li>
-<li><strong>Where:</strong> Amazon API (Application Programming Interface) Gateway, Application Load Balancer path rules, CloudFront behaviours, Kubernetes Ingress, Azure Front Door.</li>
+<li><strong>Where:</strong> Amazon API Gateway, Application Load Balancer path rules, CloudFront behaviours, Kubernetes Ingress, Azure Front Door.</li>
 <li><strong>Connections:</strong> It&#39;s the backbone of Strangler Fig, which routes <code>/old</code> to the legacy system and <code>/new</code> to new services. It&#39;s usually combined with Offloading and Aggregation in the same gateway product.</li>
 </ul>
 <h3 id="e3-gateway-aggregation"><a class="anchor" href="#e3-gateway-aggregation">E3. Gateway Aggregation</a></h3>
@@ -411,7 +406,7 @@
 <ul>
 <li><strong>What:</strong> Deploys a helper process next to the main application, in the same pod or on the same host, to handle cross-cutting tasks such as proxying, mutual TLS, log shipping or fetching secrets.</li>
 <li><strong>When:</strong> You want those capabilities without changing application code, or across services written in different languages.</li>
-<li><strong>Where:</strong> Envoy in Istio or Linkerd service meshes, Dapr, Fluent Bit log collectors, the AWS Distro for OpenTelemetry collector, and Lambda Extensions as the serverless equivalent. A local MCP (Model Context Protocol) server running beside an AI agent follows the same idea.</li>
+<li><strong>Where:</strong> Envoy in Istio, Linkerd&#39;s own proxy, Dapr, Fluent Bit log collectors, the AWS Distro for OpenTelemetry collector, and Lambda Extensions as the serverless equivalent. A local MCP (Model Context Protocol) server running beside an AI agent follows the same idea.</li>
 <li><strong>Connections:</strong> Service meshes deliver Retry, Circuit Breaker and Health Endpoint Monitoring as a sidecar, so they don&#39;t have to live in application code.</li>
 </ul>
 <h3 id="f2-strangler-fig"><a class="anchor" href="#f2-strangler-fig">F2. Strangler Fig</a></h3>
@@ -434,7 +429,7 @@
 <li><strong>The resilience stack:</strong> Retry, Circuit Breaker, Bulkhead and Health Endpoint Monitoring. Retry handles short failures, the breaker handles long ones, the bulkhead contains the damage, and health checks drive automated recovery. A service mesh sidecar often delivers all four.</li>
 <li><strong>The asynchronous backbone:</strong> Queue-Based Load Leveling plus Competing Consumers for distributing work, Publisher-Subscriber for fan-out. Use a queue when one worker should process a message, and a topic when everyone should hear about it.</li>
 <li><strong>The event-driven data trio:</strong> Event Sourcing holds the truth as events, Publisher-Subscriber distributes them, and CQRS read models answer queries fast. Cache-Aside is the cheaper alternative when you only need faster reads.</li>
-<li><strong>The distributed transaction pair:</strong> Saga plus Compensating Transaction. They become necessary as soon as you split data with Sharding or a database per service.</li>
+<li><strong>The distributed transaction pair:</strong> Saga plus Compensating Transaction. They become necessary once a business operation spans data split with Sharding or a database per service, and no single transaction covers it.</li>
 <li><strong>The edge layer:</strong> Gateway Routing, Offloading and Aggregation usually live in one product, such as Amazon API Gateway or Azure API Management, with Backends for Frontends added when clients diverge.</li>
 <li><strong>The modernisation path:</strong> Strangler Fig through Gateway Routing, an External Configuration Store with feature flags to switch traffic, and Health Endpoint Monitoring to verify the new path before cutting over.</li>
 </ol>
@@ -462,7 +457,7 @@
   <footer>
     <p>Written by Luka Engels, Lead Software Engineer in Hamburg.
     </p>
-    <p><a href="/">Back to the site</a> · <a href="/#writing">More articles</a> · <a href="/#contact">Get in touch</a></p>
+    <p><a href="/">Back to the site</a> · <a href="/writing/">More articles</a> · <a href="/#contact">Get in touch</a></p>
   </footer>
 </div>
 </body>

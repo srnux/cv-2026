@@ -19,7 +19,7 @@
 <meta property="og:title" content="20 Cloud Design Patterns, gruppiert nach dem Problem, das sie lösen">
 <meta property="og:description" content="Zwanzig Cloud Design Patterns in sechs Gruppen, sortiert nach dem Problem, das sie lösen: wann jedes hilft, wo es in echten Cloud-Diensten vorkommt und wie die Patterns zusammenspielen.">
 <meta property="og:locale" content="de_DE">
-<meta property="article:published_time" content="2026-11-16">
+<meta property="article:published_time" content="2026-11-10">
 <meta property="article:author" content="Luka Engels">
 <meta property="og:image" content="https://luka-engels.de/images/writing/cloud-design-patterns-cover.jpg">
 <meta property="og:image:alt" content="20 Cloud Design Patterns, gruppiert nach dem Problem, das sie lösen">
@@ -40,8 +40,8 @@
   "@type": "BlogPosting",
   "headline": "20 Cloud Design Patterns, gruppiert nach dem Problem, das sie lösen",
   "description": "Zwanzig Cloud Design Patterns in sechs Gruppen, sortiert nach dem Problem, das sie lösen: wann jedes hilft, wo es in echten Cloud-Diensten vorkommt und wie die Patterns zusammenspielen.",
-  "datePublished": "2026-11-16",
-  "dateModified": "2026-11-16",
+  "datePublished": "2026-11-10",
+  "dateModified": "2026-11-10",
   "inLanguage": "de-DE",
   "keywords": "architektur, cloud, aws, microservices",
   "wordCount": 2860,
@@ -130,13 +130,6 @@
 
   a { color: #fff; text-underline-offset: 3px; }
   a:hover { text-decoration: none; }
-
-  .back {
-    display: inline-block; margin-bottom: 3rem; font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase;
-    border: 1px solid #fff; padding: 0.4rem 1rem; text-decoration: none;
-  }
-  .back:hover { background: #fff; color: #000; }
 
   h1 {
     font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(2rem, 5vw, 2.75rem);
@@ -235,7 +228,9 @@
   }
 
   .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 3rem; }
-  .topbar .back { margin-bottom: 0; }
+  .topbar { flex-wrap: wrap; }
+  .sitenav { font-size: 0.9375rem; color: #9a9a9a; }
+  .sitenav a { color: #cfcfcf; }
   .lang { font-family: 'Space Grotesk', sans-serif; font-size: 0.8125rem; letter-spacing: 0.08em; color: #9a9a9a; }
   .lang a { text-decoration: none; color: #cfcfcf; }
   .lang a:hover { text-decoration: underline; }
@@ -249,13 +244,13 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a class="back" href="/de/#writing">Luka Engels</a>
+    <nav class="sitenav"><a href="/de/">Zurück zur Website</a> · <a href="/de/writing/">Weitere Artikel</a> · <a href="/de/#contact">Kontakt aufnehmen</a></nav>
     <nav class="lang" aria-label="Sprache"><a href="/writing/cloud-design-patterns/" hreflang="en-GB" lang="en-GB" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a> / <a href="/de/writing/cloud-design-patterns/" hreflang="de-DE" lang="de-DE" aria-current="true">DE</a></nav>
   </div>
 
   <article>
     <h1>20 Cloud Design Patterns, gruppiert nach dem Problem, das sie lösen</h1>
-    <p class="meta">16. November 2026 · 13 Min. Lesezeit · Luka Engels</p>
+    <p class="meta">10. November 2026 · 13 Min. Lesezeit · Luka Engels</p>
     <p class="lede">Zwanzig Cloud Design Patterns in sechs Gruppen, sortiert nach dem Problem, das sie lösen: wann jedes hilft, wo es in echten Cloud-Diensten vorkommt und wie die Patterns zusammenspielen.</p>
     <ul class="tags"><li>architektur</li><li>cloud</li><li>aws</li><li>microservices</li></ul>
     <img class="cover" src="/images/writing/cloud-design-patterns-cover.jpg" alt="" width="1200" height="500" loading="eager">
@@ -287,7 +282,7 @@
 <h3 id="a3-bulkhead"><a class="anchor" href="#a3-bulkhead">A3. Bulkhead</a></h3>
 <ul>
 <li><strong>Was:</strong> Teilt Ressourcen in isolierte Pools auf, etwa getrennte Thread-Pools, Connection-Pools, Queues oder Cluster, damit ein einzelner Fehler nicht alles versenkt. Der Name kommt von den wasserdichten Schotten eines Schiffs.</li>
-<li><strong>Wann:</strong> Mehrere Funktionen oder Mandanten teilen sich Infrastruktur, und ein lauter Verbraucher könnte die übrigen aushungern.</li>
+<li><strong>Wann:</strong> Mehrere Funktionen oder Mandanten teilen sich Infrastruktur, und ein besonders ressourcenhungriger Verbraucher könnte den übrigen die Ressourcen entziehen.</li>
 <li><strong>Wo:</strong> Getrennte Reserved Concurrency pro Lambda-Funktion, getrennte Node-Pools in Azure Kubernetes Service, ein eigener Datenbank-Connection-Pool für Reporting neben dem für Transaktionen.</li>
 <li><strong>Verbindungen:</strong> Circuit Breaker stoppt die Aufrufe, Bulkhead begrenzt den Schaden. Sharding wirkt als Bulkhead auf Datenebene.</li>
 </ul>
@@ -309,7 +304,7 @@
 </ul>
 <h3 id="b2-competing-consumers"><a class="anchor" href="#b2-competing-consumers">B2. Competing Consumers</a></h3>
 <ul>
-<li><strong>Was:</strong> Mehrere Worker-Instanzen lesen aus derselben Queue, und jede Nachricht wird von genau einer davon verarbeitet.</li>
+<li><strong>Was:</strong> Mehrere Worker-Instanzen lesen aus derselben Queue, und jede Nachricht geht jeweils an eine davon. Scheitert die Verarbeitung oder läuft sie in einen Timeout, wird die Nachricht wieder sichtbar, und ein anderer Worker kann sie erhalten.</li>
 <li><strong>Wann:</strong> Sie müssen den Verarbeitungsdurchsatz horizontal skalieren.</li>
 <li><strong>Wo:</strong> Lambda, das Simple Queue Service abfragt und dabei automatisch skaliert. Kubernetes-Deployments, die mit Kubernetes Event-driven Autoscaling nach Queue-Tiefe skaliert werden.</li>
 <li><strong>Vorsicht:</strong> Nachrichten können in anderer Reihenfolge oder mehrfach ankommen, deshalb müssen Handler idempotent sein. Fehlschlagende Nachrichten gehören in eine Dead-Letter-Queue.</li>
@@ -337,24 +332,24 @@
 <li><strong>Was:</strong> Getrennte Modelle, oft auch getrennte Speicher, für Schreibzugriffe (Commands) und Lesezugriffe (Queries). Jede Seite lässt sich für sich optimieren und skalieren.</li>
 <li><strong>Wann:</strong> Lesezugriffe überwiegen Schreibzugriffe deutlich, die Leseformen weichen stark vom Schreibmodell ab, oder eine komplexe Domäne hat umfangreiche Geschäftsregeln auf der Schreibseite.</li>
 <li><strong>Wo:</strong> Schreiben in PostgreSQL, Lesen aus OpenSearch oder einer denormalisierten DynamoDB-Tabelle. NestJS bietet ein Modul <code>@nestjs/cqrs</code>.</li>
-<li><strong>Vorsicht:</strong> Die Leseseite ist nur letztendlich konsistent (Eventual Consistency), und es gibt mehr bewegliche Teile. Für einfache Anwendungen, die nur anlegen, lesen, ändern und löschen, ist es nicht gedacht.</li>
+<li><strong>Vorsicht:</strong> Die Leseseite ist meist nur letztendlich konsistent (Eventual Consistency), und es gibt mehr bewegliche Teile. Für einfache Anwendungen, die nur anlegen, lesen, ändern und löschen, ist es nicht gedacht.</li>
 <li><strong>Verbindungen:</strong> Sehr oft kombiniert mit Event Sourcing, dessen Ereignisse die Lesemodelle aufbauen, und mit Publisher-Subscriber, das diese Ereignisse transportiert.</li>
 </ul>
 <h3 id="c3-event-sourcing"><a class="anchor" href="#c3-event-sourcing">C3. Event Sourcing</a></h3>
 <ul>
 <li><strong>Was:</strong> Speichert jede Zustandsänderung als unveränderliches Ereignis („PriceChanged“, „ListingPublished“) statt nur des aktuellen Zustands. Der aktuelle Zustand entsteht durch Abspielen der Ereignisse.</li>
 <li><strong>Wann:</strong> Sie brauchen einen vollständigen Audit-Trail, zeitbezogene Abfragen („wie sah das letzten Dienstag aus?“) oder die Möglichkeit, später neue Projektionen aufzubauen. Typische Domänen sind Banken, Versicherungsschäden und stark regulierte Systeme.</li>
-<li><strong>Wo:</strong> EventStoreDB, Kafka oder DynamoDB als reines Anhänge-Log mit DynamoDB Streams. Kernbankensysteme sind die klassische Domäne dafür.</li>
+<li><strong>Wo:</strong> EventStoreDB, Kafka oder DynamoDB als Append-only-Log mit DynamoDB Streams. Kernbankensysteme sind die klassische Domäne dafür.</li>
 <li><strong>Vorsicht:</strong> Die Weiterentwicklung von Ereignisschemata (Versionierung) und die Performance beim Abspielen brauchen Snapshots und Planung.</li>
-<li><strong>Verbindungen:</strong> Es ist die Schreibseite von CQRS. Seine Ereignisse speisen Publisher-Subscriber, und es macht Compensating Transactions natürlich, weil eine Kompensation einfach ein weiteres angehängtes Ereignis ist.</li>
+<li><strong>Verbindungen:</strong> Es ist oft die Schreibseite von CQRS. Seine Ereignisse speisen Publisher-Subscriber, und es macht Compensating Transactions natürlich, weil eine Kompensation einfach ein weiteres angehängtes Ereignis ist.</li>
 </ul>
 <h3 id="c4-sharding"><a class="anchor" href="#c4-sharding">C4. Sharding</a></h3>
 <ul>
-<li><strong>Was:</strong> Teilt Daten horizontal auf mehrere Datenbanken oder Partitionen auf, anhand eines Shard-Schlüssels wie einer Mandanten-ID (Identifikator) oder einer Region.</li>
+<li><strong>Was:</strong> Teilt Daten horizontal auf mehrere Datenbanken oder Partitionen auf, anhand eines Shard-Schlüssels wie einer Mandanten-ID oder einer Region.</li>
 <li><strong>Wann:</strong> Eine einzelne Datenbank stößt an Grenzen bei Speicher, Durchsatz oder Verbindungen, oder Sie brauchen Mandantentrennung oder Datenresidenz.</li>
 <li><strong>Wo:</strong> Partition Keys in DynamoDB (eingebautes Sharding), Citus für PostgreSQL, Sharded Cluster in MongoDB, eine Datenbank pro Mandant in mandantenfähiger Software as a Service.</li>
-<li><strong>Vorsicht:</strong> Abfragen und Transaktionen über Shards hinweg werden schwierig. Ein schlechter Schlüssel erzeugt „heiße“ Shards.</li>
-<li><strong>Verbindungen:</strong> Es ist ein Bulkhead auf Datenebene. Es ist auch der Grund, warum die Patterns für verteilte Transaktionen aus Gruppe D nötig werden.</li>
+<li><strong>Vorsicht:</strong> Abfragen und Transaktionen über Shards hinweg werden schwierig, es sei denn, der Datenspeicher übernimmt sie selbst, wie es Transaktionen in DynamoDB innerhalb ihrer dokumentierten Grenzen tun. Ein schlechter Schlüssel erzeugt „heiße“ Shards.</li>
+<li><strong>Verbindungen:</strong> Es ist ein Bulkhead auf Datenebene. Sobald eine Operation Shards oder Datenbanken ohne gemeinsame Transaktion umfasst, ist es auch der Grund, warum die Patterns für verteilte Transaktionen aus Gruppe D nötig werden.</li>
 </ul>
 <h2 id="gruppe-d-verteilte-transaktionen"><a class="anchor" href="#gruppe-d-verteilte-transaktionen">Gruppe D: Verteilte Transaktionen</a></h2>
 <p>Konsistent bleiben, wenn eine fachliche Aktion mehrere Dienste umfasst.</p>
@@ -371,7 +366,7 @@
 <ul>
 <li><strong>Was:</strong> Schlägt ein späterer Schritt fehl, macht es frühere, bereits abgeschlossene Schritte durch ausdrückliche Gegenaktionen rückgängig, etwa eine Zahlung erstatten oder eine Reservierung freigeben. Eine Kompensation ist eine neue fachliche Aktion, kein Datenbank-Rollback.</li>
 <li><strong>Wann:</strong> In jeder Saga, und immer dann, wenn sich eine dienstübergreifende Operation nicht atomar zurückrollen lässt.</li>
-<li><strong>Wo:</strong> Catch-Blöcke in Step Functions, die Lambda-Funktionen zum Rückgängigmachen aufrufen. Es gehört auch zu Agenten-Workflows: Scheitert ein Schritt eines KI-Agenten (Künstliche Intelligenz), nachdem er schon Nebenwirkungen hatte, etwa eine versendete E-Mail oder ein angelegtes Ticket, ist eine Kompensation der saubere Ausweg.</li>
+<li><strong>Wo:</strong> Catch-Blöcke in Step Functions, die Lambda-Funktionen zum Rückgängigmachen aufrufen. Es gehört auch zu Agenten-Workflows: Scheitert ein Schritt eines KI-Agenten, nachdem er schon Nebenwirkungen hatte, etwa eine versendete E-Mail oder ein angelegtes Ticket, ist eine Kompensation der saubere Ausweg.</li>
 <li><strong>Verbindungen:</strong> Es ist die Fehlerhälfte der Saga und kommt zum Einsatz, wenn Retry ausgeschöpft ist. Mit Event Sourcing ist es einfach ein weiteres angehängtes Ereignis.</li>
 </ul>
 <h2 id="gruppe-e-gateway-und-edge"><a class="anchor" href="#gruppe-e-gateway-und-edge">Gruppe E: Gateway und Edge</a></h2>
@@ -387,13 +382,13 @@
 <ul>
 <li><strong>Was:</strong> Ein einziger Einstiegspunkt, der Anfragen anhand von Pfad, Header oder Version an den richtigen Backend-Dienst leitet.</li>
 <li><strong>Wann:</strong> Sie haben viele Microservices und wollen nicht, dass Clients jede Dienstadresse kennen. Es ermöglicht außerdem Canary Releases und Versionierung.</li>
-<li><strong>Wo:</strong> Amazon API Gateway (API steht für Application Programming Interface), Pfadregeln im Application Load Balancer, CloudFront Behaviors, Kubernetes Ingress, Azure Front Door.</li>
+<li><strong>Wo:</strong> Amazon API Gateway, Pfadregeln im Application Load Balancer, CloudFront Behaviors, Kubernetes Ingress, Azure Front Door.</li>
 <li><strong>Verbindungen:</strong> Es ist das Rückgrat von Strangler Fig, das <code>/old</code> an das Altsystem und <code>/new</code> an neue Dienste leitet. Meist wird es im selben Gateway-Produkt mit Offloading und Aggregation kombiniert.</li>
 </ul>
 <h3 id="e3-gateway-aggregation"><a class="anchor" href="#e3-gateway-aggregation">E3. Gateway Aggregation</a></h3>
 <ul>
 <li><strong>Was:</strong> Das Gateway ruft mehrere Dienste auf und führt die Ergebnisse zu einer Antwort zusammen, sodass der Client eine Anfrage statt vieler stellt.</li>
-<li><strong>Wann:</strong> Bei gesprächigen Clients, Netzen mit hoher Latenz wie im Mobilfunk oder einer Ansicht, die Daten aus fünf Diensten braucht.</li>
+<li><strong>Wann:</strong> Bei Clients mit vielen einzelnen Anfragen, Netzen mit hoher Latenz wie im Mobilfunk oder einer Ansicht, die Daten aus fünf Diensten braucht.</li>
 <li><strong>Wo:</strong> GraphQL Federation oder Apollo Gateway, ein Endpunkt in einem Backend for Frontends, Resolver in AWS AppSync.</li>
 <li><strong>Vorsicht:</strong> Der Aggregator wird zum Engpass. Er sollte Circuit Breaker und einen Timeout pro nachgelagertem Aufruf verwenden.</li>
 <li><strong>Verbindungen:</strong> Eng verwandt mit Backends for Frontends. Es braucht die Resilienz-Patterns aus Gruppe A, weil eine langsame Abhängigkeit die ganze Antwort verlangsamt.</li>
@@ -411,7 +406,7 @@
 <ul>
 <li><strong>Was:</strong> Stellt einen Hilfsprozess neben die Hauptanwendung, im selben Pod oder auf demselben Host, der querschnittliche Aufgaben übernimmt, etwa Proxying, Mutual TLS, Log-Versand oder das Abrufen von Secrets.</li>
 <li><strong>Wann:</strong> Sie wollen diese Fähigkeiten, ohne den Anwendungscode zu ändern, oder über Dienste in verschiedenen Programmiersprachen hinweg.</li>
-<li><strong>Wo:</strong> Envoy in den Service Meshes Istio oder Linkerd, Dapr, Fluent-Bit-Log-Collectors, der Collector der AWS Distro for OpenTelemetry und Lambda Extensions als serverlose Entsprechung. Ein lokaler MCP-Server (Model Context Protocol) neben einem KI-Agenten folgt derselben Idee.</li>
+<li><strong>Wo:</strong> Envoy in Istio, der eigene Proxy von Linkerd, Dapr, Fluent-Bit-Log-Collectors, der Collector der AWS Distro for OpenTelemetry und Lambda Extensions als serverlose Entsprechung. Ein lokaler MCP-Server (Model Context Protocol) neben einem KI-Agenten folgt derselben Idee.</li>
 <li><strong>Verbindungen:</strong> Service Meshes liefern Retry, Circuit Breaker und Health Endpoint Monitoring als Sidecar, sodass diese nicht im Anwendungscode stecken müssen.</li>
 </ul>
 <h3 id="f2-strangler-fig"><a class="anchor" href="#f2-strangler-fig">F2. Strangler Fig</a></h3>
@@ -434,7 +429,7 @@
 <li><strong>Der Resilienz-Stack:</strong> Retry, Circuit Breaker, Bulkhead und Health Endpoint Monitoring. Retry fängt kurze Ausfälle ab, der Breaker lange, das Bulkhead begrenzt den Schaden, und Health Checks steuern die automatische Wiederherstellung. Ein Sidecar aus einem Service Mesh liefert oft alle vier.</li>
 <li><strong>Das asynchrone Rückgrat:</strong> Queue-Based Load Leveling plus Competing Consumers, um Arbeit zu verteilen, und Publisher-Subscriber für das Auffächern. Eine Queue nehmen Sie, wenn ein Worker eine Nachricht verarbeiten soll, ein Topic, wenn alle davon erfahren sollen.</li>
 <li><strong>Das ereignisgetriebene Daten-Trio:</strong> Event Sourcing hält die Wahrheit als Ereignisse, Publisher-Subscriber verteilt sie, und CQRS-Lesemodelle beantworten Abfragen schnell. Cache-Aside ist die günstigere Alternative, wenn Sie nur schnellere Lesezugriffe brauchen.</li>
-<li><strong>Das Paar für verteilte Transaktionen:</strong> Saga plus Compensating Transaction. Beide werden nötig, sobald Sie Daten mit Sharding oder einer Datenbank pro Dienst aufteilen.</li>
+<li><strong>Das Paar für verteilte Transaktionen:</strong> Saga plus Compensating Transaction. Beide werden nötig, sobald eine fachliche Operation Daten umfasst, die mit Sharding oder einer Datenbank pro Dienst aufgeteilt sind, und keine einzelne Transaktion sie abdeckt.</li>
 <li><strong>Die Edge-Schicht:</strong> Gateway Routing, Offloading und Aggregation stecken meist in einem Produkt wie Amazon API Gateway oder Azure API Management, ergänzt um Backends for Frontends, wenn sich die Clients auseinanderentwickeln.</li>
 <li><strong>Der Modernisierungspfad:</strong> Strangler Fig über Gateway Routing, ein External Configuration Store mit Feature Flags zum Umschalten des Traffics und Health Endpoint Monitoring, um den neuen Pfad vor dem Umschalten zu prüfen.</li>
 </ol>
@@ -462,7 +457,7 @@
   <footer>
     <p>Geschrieben von Luka Engels, Lead Software Engineer in Hamburg.
     </p>
-    <p><a href="/de/">Zurück zur Website</a> · <a href="/de/#writing">Weitere Artikel</a> · <a href="/de/#contact">Kontakt aufnehmen</a></p>
+    <p><a href="/de/">Zurück zur Website</a> · <a href="/de/writing/">Weitere Artikel</a> · <a href="/de/#contact">Kontakt aufnehmen</a></p>
   </footer>
 </div>
 </body>
